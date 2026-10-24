@@ -5,8 +5,7 @@
 //! a pure-Rust encoder decode at 48 kHz, at their level, and seek to the
 //! right place.
 
-#[path = "support/opus_files.rs"]
-mod opus_files;
+use crate::opus_files;
 
 use std::f64::consts::PI;
 use std::path::Path;

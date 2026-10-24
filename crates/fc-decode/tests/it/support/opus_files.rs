@@ -1,6 +1,6 @@
 //! Files built for the tests: Ogg Opus through a pure-Rust encoder, and
 //! minimal Matroska files around its packets or around 16-bit PCM. Shared
-//! by `tests/opus.rs` and the unit tests of `symph.rs`.
+//! by `tests/it/opus.rs` and the unit tests of `symph.rs`.
 
 #![allow(dead_code, clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 #![allow(clippy::indexing_slicing)]

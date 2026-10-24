@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 //! One set of checks every audio backend must pass (Phase 3 exit
 //! criterion). Null and Offline run in CI; every real system runs with
-//! `cargo test -p fp-backends --test conformance -- --ignored` on a machine
+//! `cargo test -p fp-backends --test it conformance:: -- --ignored` on a machine
 //! that has it (the manual on-device check).
 
 use std::sync::Arc;
