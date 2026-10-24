@@ -5,8 +5,7 @@
 //! write audio: 16-bit PCM files built here, so every frame can be
 //! compared exactly.
 
-#[path = "support/opus_files.rs"]
-mod opus_files;
+use crate::opus_files;
 
 use fp_decode::FileDecoder;
 use opus_files::{Block, Layout, RATE, ebml, matroska_tracks, pcm, pcm_matroska, pcm_track, uint};

@@ -502,7 +502,7 @@ fn surround_dsd_channels_are_placed_by_their_layout() {
 }
 
 /// Throughput check, run by hand in release: `cargo test --release -p
-/// fp-decode --test dsd -- --ignored --nocapture`.
+/// fp-decode --test it dsd:: -- --ignored --nocapture`.
 #[test]
 #[ignore = "a measurement, not a check"]
 fn dsd_surround_decoding_speed() {
