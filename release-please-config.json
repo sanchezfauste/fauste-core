@@ -60,6 +60,7 @@
   "packages": {
     ".": {
       "package-name": "fauste-core",
+      "initial-version": "0.1.0",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
         {
