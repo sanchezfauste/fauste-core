@@ -10,7 +10,7 @@ use crate::opus_files;
 use std::f64::consts::PI;
 use std::path::Path;
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 use opus_files::{FRAME, RATE, encode, marker, matroska, matroska_with, packets, stereo};
 
 fn decode_all(path: &Path) -> Vec<f32> {

@@ -30,7 +30,7 @@ impl<T: Send + 'static> Promoter<T> {
     pub(crate) fn spawn(promote: impl FnOnce(T) + Send + 'static) -> std::io::Result<Self> {
         let (slot, mut offered) = rtrb::RingBuffer::new(1);
         let helper = thread::Builder::new()
-            .name("fp-rt-promote".to_owned())
+            .name("fc-rt-promote".to_owned())
             .spawn(move || {
                 loop {
                     if let Ok(info) = offered.pop() {
@@ -133,7 +133,7 @@ mod tests {
         promoter.offer(|| panic!("named once"));
         let (info, name) = rx.recv_timeout(Duration::from_secs(5)).unwrap();
         assert_eq!(info, 7);
-        assert_eq!(name.as_deref(), Some("fp-rt-promote"));
+        assert_eq!(name.as_deref(), Some("fc-rt-promote"));
         assert!(rx.recv_timeout(Duration::from_millis(100)).is_err());
     }
 

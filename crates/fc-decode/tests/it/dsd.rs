@@ -8,7 +8,7 @@
 use std::f64::consts::PI;
 use std::path::{Path, PathBuf};
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 
 const DSD64: u32 = 2_822_400;
 const PCM_RATE: u32 = DSD64 / 32;
@@ -502,7 +502,7 @@ fn surround_dsd_channels_are_placed_by_their_layout() {
 }
 
 /// Throughput check, run by hand in release: `cargo test --release -p
-/// fp-decode --test it dsd:: -- --ignored --nocapture`.
+/// fc-decode --test it dsd:: -- --ignored --nocapture`.
 #[test]
 #[ignore = "a measurement, not a check"]
 fn dsd_surround_decoding_speed() {
@@ -560,7 +560,7 @@ fn ramp_bytes(len: usize, seed: u8) -> Vec<u8> {
 }
 
 fn read_raw(path: &Path, from_secs: f64) -> Vec<Vec<u8>> {
-    let mut r = fp_decode::DsdRawReader::open(path).unwrap();
+    let mut r = fc_decode::DsdRawReader::open(path).unwrap();
     r.seek(from_secs).unwrap();
     let mut out = vec![Vec::new(); r.channels()];
     while r.next_bytes(&mut out).unwrap() {}
@@ -578,7 +578,7 @@ fn raw_bytes_of_dsf_and_dff_are_the_written_bytes_msb_first() {
     ] {
         let got = read_raw(&path, 0.0);
         assert_eq!(got, channels, "{}", path.display());
-        let reader = fp_decode::DsdRawReader::open(&path).unwrap();
+        let reader = fc_decode::DsdRawReader::open(&path).unwrap();
         assert_eq!(reader.dsd_rate(), DSD64);
         assert_eq!(reader.len_bytes(), 10_000);
     }
@@ -626,7 +626,7 @@ fn a_raw_reader_refuses_malformed_headers() {
         let mut f = dsf(&pair, 1000);
         f[offset..offset + bytes.len()].copy_from_slice(&bytes);
         let path = write(dir.path(), name, &f);
-        assert!(fp_decode::DsdRawReader::open(&path).is_err(), "{name}");
+        assert!(fc_decode::DsdRawReader::open(&path).is_err(), "{name}");
     }
     let mut f = dsf(&pair, 1000);
     f[84..92].copy_from_slice(&u64::MAX.to_le_bytes());
@@ -637,12 +637,12 @@ fn a_raw_reader_refuses_malformed_headers() {
     // Cut inside the header, and not a DSD file at all.
     let whole = dsf(&pair, 1000);
     let path = write(dir.path(), "cut.dsf", &whole[..60]);
-    assert!(fp_decode::DsdRawReader::open(&path).is_err());
+    assert!(fc_decode::DsdRawReader::open(&path).is_err());
     let path = write(dir.path(), "x.dsf", b"RIFFxxxxWAVE");
-    assert!(fp_decode::DsdRawReader::open(&path).is_err());
+    assert!(fc_decode::DsdRawReader::open(&path).is_err());
     // Wrong number of outputs.
     let path = write(dir.path(), "ok.dsf", &dsf(&pair, 1000));
-    let mut r = fp_decode::DsdRawReader::open(&path).unwrap();
+    let mut r = fc_decode::DsdRawReader::open(&path).unwrap();
     assert!(r.next_bytes(&mut [Vec::new()]).is_err());
 }
 
@@ -651,11 +651,11 @@ fn the_decoder_reports_the_dsd_rate_and_pcm_files_none() {
     let dir = tempfile::tempdir().unwrap();
     let path = write(dir.path(), "a.dsf", &dsf(&[ramp_bytes(4096, 0)], 4096 * 8));
     assert_eq!(
-        fp_decode::FileDecoder::open(&path).unwrap().dsd_rate(),
+        fc_decode::FileDecoder::open(&path).unwrap().dsd_rate(),
         Some(DSD64)
     );
     let ogg = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/lossy/tone.ogg");
-    assert_eq!(fp_decode::FileDecoder::open(&ogg).unwrap().dsd_rate(), None);
+    assert_eq!(fc_decode::FileDecoder::open(&ogg).unwrap().dsd_rate(), None);
 }
 
 #[test]

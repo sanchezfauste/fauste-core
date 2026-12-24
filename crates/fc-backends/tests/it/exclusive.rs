@@ -2,8 +2,8 @@
 //! Pieces of the platform exclusive modes that do not need the platform
 //! (Phase 4 plan 2): sample bytes, format negotiation, physical formats.
 
-use fp_backends::SampleFormat;
-use fp_backends::exclusive::{
+use fc_backends::SampleFormat;
+use fc_backends::exclusive::{
     Candidate, PhysicalFormat, choose_physical_format, negotiate, write_samples,
 };
 

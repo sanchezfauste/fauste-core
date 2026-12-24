@@ -7,12 +7,12 @@
 //! DSD carried through the f32 path (feedback 2 spec O25): words, DoP 1.1
 //! and the native ALSA formats, byte for byte.
 
-use fp_backends::SampleFormat;
-use fp_backends::dsd::{
+use fc_backends::SampleFormat;
+use fc_backends::dsd::{
     DOP_MARKERS, DSD_SILENCE, DopEncoder, NativeDsdFormat, choose_native_format, dop_sample,
     pack_native, sample_to_word, silence_sample, word_to_sample,
 };
-use fp_backends::exclusive::write_samples;
+use fc_backends::exclusive::write_samples;
 
 #[test]
 fn every_word_survives_the_f32_path() {

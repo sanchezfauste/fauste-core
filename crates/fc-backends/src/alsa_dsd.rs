@@ -284,7 +284,7 @@ pub(crate) fn open(
     let (tx, rx) = mpsc::sync_channel::<Result<(), BackendError>>(1);
     let channels = usize::from(config.channels.max(1));
     let thread = std::thread::Builder::new()
-        .name("fp-alsa-dsd".to_owned())
+        .name("fc-alsa-dsd".to_owned())
         .spawn(move || match open_pcm(&name, config, cached) {
             Ok(opened) => {
                 // `open` gave up waiting: nobody is listening any more.

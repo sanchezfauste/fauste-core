@@ -1,0 +1,44 @@
+Fauste Core
+Copyright (C) 2026 Marc Sánchez Fauste
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+more details. The full text is in the LICENSE file and at
+<https://www.gnu.org/licenses/>.
+
+Additional term under section 7(b) of the GNU General Public License
+-------------------------------------------------------------------
+
+Anyone who conveys this program, modified or not, on its own or as part of
+another program, must preserve, in the About window of the program that uses
+it (or the equivalent "about" or credits screen shown to its users), this
+reasonable author attribution, with its link:
+
+    Fauste Core by Marc Sánchez Fauste
+    https://github.com/sanchezfauste/fauste-core
+
+A modified version may present it as "Based on Fauste Core by Marc Sánchez
+Fauste".
+
+This is the only additional term. The name of Fauste Core may be used freely.
+
+Origin
+------
+
+The code comes from Fauste Player, by the same author:
+https://github.com/sanchezfauste/fauste-player
+
+Third-party components
+----------------------
+
+`vendor/` holds modified copies of `opus-decoder` (Apache-2.0) and
+`symphonia-format-mkv` (MPL-2.0), each with its licence and a `VENDORED.md`
+that lists the changes. The crates are built with open-source Rust libraries,
+each under its own licence; an application that uses them must include their
+notices.

@@ -2,6 +2,10 @@
 //! mono is duplicated, more channels are downmixed by position with ITU-R BS.775
 //! coefficients. symphonia decodes most formats; DSD, WavPack and Monkey's
 //! Audio have backends of their own (audio formats spec F2).
+//!
+//! Comments that cite a spec, a plan or a feedback round without a path mean
+//! those of Fauste Player, where this crate was born:
+//! <https://github.com/sanchezfauste/fauste-player/tree/master/docs/superpowers>.
 
 #![deny(clippy::indexing_slicing)]
 

@@ -1,8 +1,10 @@
 # Vendored `opus-decoder` 0.1.1
 
 Source: crates.io `opus-decoder` 0.1.1 (MIT OR Apache-2.0,
-<https://github.com/TadeuszWolfGang/Rusopus>), used through
-`[patch.crates-io]` in the workspace `Cargo.toml`.
+<https://github.com/TadeuszWolfGang/Rusopus>), used as
+a path dependency in the workspace `Cargo.toml`. This copy is conveyed under
+Apache-2.0; the published crate has no licence file, so `LICENSE-APACHE` was
+added here.
 
 ## Local change
 
@@ -13,6 +15,6 @@ Source: crates.io `opus-decoder` 0.1.1 (MIT OR Apache-2.0,
   prime with a generic butterfly), the algorithm of KISS FFT, in safe Rust.
   The output matches the direct DFT to within float rounding; the decoder's
   output is checked against a reference decoder in
-  `crates/fp-decode/tests/opus.rs`.
+  `crates/fc-decode/tests/it/opus.rs`.
 
 Drop this copy once a release upstream has a fast FFT.

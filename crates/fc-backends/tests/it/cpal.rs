@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
-use fp_backends::{
+use fc_backends::{
     AudioBackend, CpalBackend, Renderer, StreamConfig, StreamErrorKind, StreamErrorSink,
 };
 
@@ -106,7 +106,7 @@ impl StreamErrorSink for Denied {
 #[cfg(target_os = "linux")]
 #[test]
 fn a_pulseaudio_output_is_shared_and_its_callback_runs_in_real_time() {
-    let Some(backend) = fp_backends::system_backends()
+    let Some(backend) = fc_backends::system_backends()
         .into_iter()
         .find(|b| b.id().0 == "pulseaudio")
     else {

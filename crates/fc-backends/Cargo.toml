@@ -1,5 +1,5 @@
 [package]
-name = "fp-backends"
+name = "fc-backends"
 description = "Audio output backends behind one trait (Null, Offline, cpal)"
 version.workspace = true
 edition.workspace = true

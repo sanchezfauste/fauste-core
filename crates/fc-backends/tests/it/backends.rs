@@ -4,8 +4,8 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use fp_backends::dsd::DsdStream;
-use fp_backends::{
+use fc_backends::dsd::DsdStream;
+use fc_backends::{
     AudioBackend, BackendError, DeviceId, DeviceInfo, NullBackend, OfflineBackend, OutputStream,
     Renderer, SampleFormat, StreamConfig, StreamErrorKind, StreamErrorSink, device_labels,
 };
@@ -358,7 +358,7 @@ fn a_device_with_no_name_is_labelled_by_its_id() {
 
 fn open(
     backend: &dyn AudioBackend,
-    device: &fp_backends::OfflineDevice,
+    device: &fc_backends::OfflineDevice,
     config: StreamConfig,
 ) -> Result<Box<dyn OutputStream>, BackendError> {
     backend.open_output(

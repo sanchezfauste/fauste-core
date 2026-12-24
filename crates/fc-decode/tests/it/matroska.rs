@@ -7,7 +7,7 @@
 
 use crate::opus_files;
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 use opus_files::{Block, Layout, RATE, ebml, matroska_tracks, pcm, pcm_matroska, pcm_track, uint};
 
 fn rest(d: &mut FileDecoder) -> Vec<f32> {

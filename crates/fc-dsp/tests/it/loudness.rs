@@ -7,7 +7,7 @@
 //! Integrated loudness of a whole file (loudness normalization spec N4, N5),
 //! against the EBU Tech 3341 cases that apply to a file measurement.
 
-use fp_dsp::loudness::{Loudness, LoudnessMeter, SILENCE_DBTP};
+use fc_dsp::loudness::{Loudness, LoudnessMeter, SILENCE_DBTP};
 
 /// Stereo 1 kHz sine programme: `(Some(dBFS peak), secs)` or `(None, secs)`
 /// for silence, both channels identical, at `rate`.
@@ -227,14 +227,14 @@ fn exactly_one_gating_block_is_measured_at_every_rate() {
     for rate in [8_000, 11_025, 22_050, 44_100, 48_000, 96_000, 7_350, 37_800] {
         let frames = (u64::from(rate) * 4).div_ceil(10);
         assert!(
-            fp_dsp::loudness::gating_block_frames(rate) <= frames,
+            fc_dsp::loudness::gating_block_frames(rate) <= frames,
             "{rate} Hz"
         );
         let p = programme(rate, &[(Some(-20.0), frames as f64 / f64::from(rate))]);
         assert_eq!(p.len() as u64, frames * 2, "{rate} Hz");
         assert!(measure(rate, &p, 512).is_some(), "{rate} Hz");
         let short =
-            &p[..p.len() - 2 * (frames - fp_dsp::loudness::gating_block_frames(rate) + 1) as usize];
+            &p[..p.len() - 2 * (frames - fc_dsp::loudness::gating_block_frames(rate) + 1) as usize];
         assert_eq!(measure(rate, short, 512), None, "{rate} Hz");
     }
 }

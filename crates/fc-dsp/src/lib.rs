@@ -3,6 +3,10 @@
 //! BS.1770 K-weighting, the true-peak interpolator and the gated
 //! integrated-loudness meter. Pure computation: no I/O, no threads, no
 //! dependency on other workspace crates.
+//!
+//! Comments that cite a spec, a plan or a feedback round without a path mean
+//! those of Fauste Player, where this crate was born:
+//! <https://github.com/sanchezfauste/fauste-player/tree/master/docs/superpowers>.
 
 #![deny(clippy::indexing_slicing)]
 

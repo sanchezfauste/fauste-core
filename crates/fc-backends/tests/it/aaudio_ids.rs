@@ -1,7 +1,7 @@
 //! Stable ids and labels of AAudio outputs (mobile spec MB5).
 
 use ::cpal::{DeviceType, InterfaceType};
-use fp_backends::aaudio_ids::{ListedOutput, identities, is_stable};
+use fc_backends::aaudio_ids::{ListedOutput, identities, is_stable};
 
 fn output(name: &str, device_type: DeviceType, interface: InterfaceType) -> ListedOutput {
     ListedOutput {
