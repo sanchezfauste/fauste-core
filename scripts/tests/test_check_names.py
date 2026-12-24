@@ -157,6 +157,14 @@ class CheckNames(unittest.TestCase):
         self.write({"vendor/x/a.txt": f"{NAME}\n", "LICENSE": f"{NAME}\n"})
         self.assertEqual(self.check("staged").returncode, 0)
 
+    def test_the_diff_prefixes_of_the_user_do_not_matter(self):
+        self.git("config", "diff.mnemonicPrefix", "true")
+        self.write({"vendor/x/a.txt": f"{NAME}\n"})
+        self.assertEqual(self.check("staged").returncode, 0)
+        self.git("config", "diff.noprefix", "true")
+        self.write({"b/c.txt": f"{NAME}\n"})
+        self.assert_found(self.check("staged"), "b/c.txt:1")
+
     def test_a_bad_range_is_an_error_not_a_pass(self):
         self.assertEqual(self.check("range", "nowhere..HEAD").returncode, 2)
 

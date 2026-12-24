@@ -92,7 +92,10 @@ def new_paths(names, prefix=""):
             yield f"{prefix}path of changed file {number}", path
 
 
-DIFF = ("-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames")
+DIFF = (
+    *("-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames"),
+    *("--src-prefix=a/", "--dst-prefix=b/"),
+)
 NAMES = ("--name-only", "-z", "--no-renames", "--diff-filter=d")
 
 
