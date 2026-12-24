@@ -1,8 +1,10 @@
 # Vendored `opus-decoder` 0.1.1
 
 Source: crates.io `opus-decoder` 0.1.1 (MIT OR Apache-2.0,
-<https://github.com/TadeuszWolfGang/Rusopus>), used as a path dependency of `fc-decode`
-in the workspace `Cargo.toml`.
+<https://github.com/TadeuszWolfGang/Rusopus>), used as
+a path dependency in the workspace `Cargo.toml`. This copy is conveyed under
+Apache-2.0; the published crate has no licence file, so `LICENSE-APACHE` was
+added here.
 
 ## Local change
 
