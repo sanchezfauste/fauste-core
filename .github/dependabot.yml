@@ -28,6 +28,8 @@ updates:
       - dependency-name: symphonia-format-mkv
       - dependency-name: symphonia
       - dependency-name: symphonia-*
+      # It must be the version that cpal builds, or there are two of them.
+      - dependency-name: audio_thread_priority
 
   - package-ecosystem: github-actions
     directory: "/"
