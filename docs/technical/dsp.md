@@ -42,7 +42,7 @@ measurement rather than one that would silence the track.
 | Module | What |
 |---|---|
 | `ramp` | `Ramp`: a gain that moves to a target sample by sample, linear or equal power, and can change its target at any moment from where it is. Real-time safe. |
-| `resample` | `StreamResampler`: interleaved stereo from one rate to another in blocks of any size, with the filter delay removed and an output of exactly `input × ratio` frames. `aligned_preroll` says how much earlier to start so that a start in the middle gives the samples of a continuous stream. It allocates: for the threads that read files, never for the device callback. |
+| `resample` | `StreamResampler`: interleaved stereo from one rate to another in blocks of any size, with the filter delay removed in whole frames (a constant shift of up to one output frame, about 20 µs, is left) and an output of exactly `input × ratio` frames. `aligned_preroll` says how much earlier to start so that a start in the middle gives the samples of a continuous stream. It allocates: for the threads that read files, never for the device callback. |
 
 They came from the engine of Fauste Player when Fauste Live needed them.
 

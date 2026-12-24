@@ -36,13 +36,26 @@ fn the_length_is_exact_whatever_the_blocks() {
     }
 }
 
+/// The filter delay is removed in whole frames, so what is left of it is a
+/// constant shift of one output frame at most (about 20 µs).
 #[test]
-fn a_sine_stays_the_same_sine_on_both_sides() {
-    let out = convert(&sine(44_100, 0, 44_100), 44_100, 48_000, 1024);
-    let expected = sine(48_000, 0, 48_000);
-    let middle = 2000 * 2..46_000 * 2;
-    for (a, b) in out[middle.clone()].iter().zip(&expected[middle]) {
-        assert!((a - b).abs() < 1e-3, "{a} {b}");
+fn a_sine_stays_the_same_sine_within_a_frame() {
+    for (from, to) in [(44_100, 48_000), (48_000, 44_100), (96_000, 48_000)] {
+        let out = convert(&sine(from, 0, from as usize / 2), from, to, 1024);
+        let error_at = |shift: f64| {
+            (4000..8000)
+                .map(|i| {
+                    let t = (i as f64 + shift) / f64::from(to);
+                    let expected = (t * 1000.0 * TAU).sin() * 0.5;
+                    let left = (f64::from(out[i * 2]) - expected).abs();
+                    left.max((f64::from(out[i * 2 + 1]) + expected).abs())
+                })
+                .fold(0.0, f64::max)
+        };
+        let best = (-100..=100)
+            .map(|hundredths| error_at(f64::from(hundredths) / 100.0))
+            .fold(f64::MAX, f64::min);
+        assert!(best < 1e-3, "{from} to {to}: {best}");
     }
 }
 
