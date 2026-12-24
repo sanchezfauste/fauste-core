@@ -1,6 +1,6 @@
 [package]
 name = "fc-dsp"
-description = "Signal processing shared by the engine and the analysis: K-weighting, true peak, BS.1770 loudness"
+description = "Signal processing shared by the engines and the analysis: ramps, resampling, K-weighting, true peak, BS.1770 loudness"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,6 +8,8 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
+audioadapter-buffers.workspace = true
+rubato.workspace = true
 
 [lints]
 workspace = true

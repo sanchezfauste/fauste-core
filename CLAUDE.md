@@ -125,7 +125,7 @@ release with it, in its own PR.
 |---|---|
 | `crates/fc-backends` | `AudioBackend` trait, the system backends, Null, Offline |
 | `crates/fc-decode` | File decoding and downmix |
-| `crates/fc-dsp` | K-weighting, true peak, loudness |
+| `crates/fc-dsp` | Ramps, resampling, K-weighting, true peak, loudness |
 | `vendor/opus-decoder` | A patched copy (a real FFT), a path dependency |
 | `vendor/symphonia-format-mkv` | A patched copy (seeking), through `[patch.crates-io]`, repeated by each application |
 | `docs/technical` | Technical documentation |
