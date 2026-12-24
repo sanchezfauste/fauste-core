@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/sanchezfauste/fauste-core/compare/v0.1.0...v0.2.0) (2026-12-24)
+
+
+### Features
+
+* **dsp:** add the gain ramps and the streaming resampler ([3b8281d](https://github.com/sanchezfauste/fauste-core/commit/3b8281d94a98904e4d8ef922933dc6d00f3a9aa8))
+* **dsp:** add the gain ramps and the streaming resampler ([12a6d58](https://github.com/sanchezfauste/fauste-core/commit/12a6d58ed19a6c4b68856d97b0e3f44082947e49))
+
 ## 0.1.0 (2026-12-24)
 
 
