@@ -176,6 +176,26 @@ impl Downmix {
         }
     }
 
+    /// Only the channels that an application chooses, each at full level: the
+    /// places in the frame, from 0, that go to each side.
+    pub(crate) fn of_channels(left: &[usize], right: &[usize]) -> Self {
+        let mut mix = Downmix {
+            gains: [(0.0, 0.0); MAX],
+            len: MAX,
+        };
+        for at in left {
+            if let Some((l, _)) = mix.gains.get_mut(*at) {
+                *l = 1.0;
+            }
+        }
+        for at in right {
+            if let Some((_, r)) = mix.gains.get_mut(*at) {
+                *r = 1.0;
+            }
+        }
+        mix
+    }
+
     /// One frame to stereo. Channels beyond the mix are ignored.
     pub(crate) fn apply(&self, frame: &[f32]) -> (f32, f32) {
         let (mut l, mut r) = (0.0, 0.0);

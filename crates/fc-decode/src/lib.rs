@@ -22,6 +22,7 @@ mod symph;
 mod wavpack;
 
 use ape::ApeFileDecoder;
+use downmix::Downmix;
 use dsd::DsdDecoder;
 pub use dsd::DsdRawReader;
 use symph::SymphoniaDecoder;
@@ -275,6 +276,21 @@ impl FileDecoder {
             Backend::WavPack(d) => d.channels(),
             Backend::Ape(d) => d.channels(),
             Backend::Dsd(d) => d.channels(),
+        }
+    }
+
+    /// Plays only these channels of the file, each at full level, in place of
+    /// the downmix of its layout: their places, from 0, that go to each side.
+    /// One that the file does not have adds nothing. They are in the order of
+    /// the frames that the decoder gives, which for DSD with more than two
+    /// channels is L, R, C, LFE, Ls, Rs.
+    pub fn choose_channels(&mut self, left: &[usize], right: &[usize]) {
+        let mix = Downmix::of_channels(left, right);
+        match &mut self.backend {
+            Backend::Symphonia(d) => d.set_mix(mix),
+            Backend::WavPack(d) => d.set_mix(mix),
+            Backend::Ape(d) => d.set_mix(mix),
+            Backend::Dsd(d) => d.set_mix(mix),
         }
     }
 

@@ -135,6 +135,10 @@ impl WavPackDecoder {
         (!self.float).then_some(self.bits)
     }
 
+    pub(crate) fn set_mix(&mut self, mix: Downmix) {
+        self.mix = mix;
+    }
+
     pub(crate) fn channels(&self) -> usize {
         self.channels
     }

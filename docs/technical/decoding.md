@@ -26,6 +26,10 @@ the same set, so four channels always read as quad). The backends that know
 no positions (WavPack, Monkey's Audio, DSD) use the count; the mix is built
 once when the file is opened (symphonia: when the channels change).
 
+An application may choose other channels with `FileDecoder::choose_channels`:
+those of a file whose channels are not the speakers of a layout, such as the
+parts of a recording. They play at full level, with no scaling.
+
 | Position | To left | To right |
 |---|---|---|
 | Front left (also front left of centre, wide, bottom) | 1 | 0 |
