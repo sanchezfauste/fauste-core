@@ -6,7 +6,7 @@
 > application that used this crate, and so are the specs it cites.
 
 `fc-dsp` holds the signal processing that both the audio engine and the
-analysis use. It has no dependencies, does no I/O, forbids `unsafe` and
+analysis use. It does no I/O, forbids `unsafe` and
 denies `clippy::indexing_slicing`.
 
 | Module | What | Used by |
@@ -37,7 +37,17 @@ ignored. A true peak above
 +60 dBTP (`MAX_PLAUSIBLE_DBTP`) means a corrupt file, and gives no
 measurement rather than one that would silence the track.
 
-Tests: `crates/fc-dsp/tests/it/filters.rs` (the standard's coefficients, EBU
+## Ramps and resampling
+
+| Module | What |
+|---|---|
+| `ramp` | `Ramp`: a gain that moves to a target sample by sample, linear or equal power, and can change its target at any moment from where it is. Real-time safe. |
+| `resample` | `StreamResampler`: interleaved stereo from one rate to another in blocks of any size, with the filter delay removed and an output of exactly `input × ratio` frames. `aligned_preroll` says how much earlier to start so that a start in the middle gives the samples of a continuous stream. It allocates: for the threads that read files, never for the device callback. |
+
+They came from the engine of Fauste Player when Fauste Live needed them.
+
+Tests: `crates/fc-dsp/tests/it/resample.rs`, the unit tests in `ramp.rs`,
+`crates/fc-dsp/tests/it/filters.rs` (the standard's coefficients, EBU
 Tech 3341 true-peak cases 15–23) and `crates/fc-dsp/tests/it/loudness.rs`
 (EBU Tech 3341 cases 1–5 for integrated loudness, rates from 8 to 96 kHz,
 short and silent programmes, non-finite input).

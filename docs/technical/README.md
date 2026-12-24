@@ -7,7 +7,7 @@ For developers and maintainers. The binding design is the spec,
 |---|---|
 | [Backends](backends.md) | `fc-backends`: the backend trait, the implemented backends, exclusive access, DSD output |
 | [Decoding](decoding.md) | `fc-decode`: formats, downmix, seeking, DSD to PCM |
-| [Shared signal processing](dsp.md) | `fc-dsp`: K-weighting, true peak, integrated loudness |
+| [Shared signal processing](dsp.md) | `fc-dsp`: ramps, resampling, K-weighting, true peak, integrated loudness |
 | [Testing](testing.md) | Test layers, on-device checks, the application check |
 | [Release process](release-process.md) | Versioning, releases, how an application updates |
 

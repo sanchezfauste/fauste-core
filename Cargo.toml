@@ -23,6 +23,8 @@ ape-decoder = "0.3.2"
 opus-decoder = { path = "vendor/opus-decoder" }
 opus-pure = "0.2.1"
 wavicle = { version = "0.2.0", default-features = false, features = ["decode"] }
+rubato = "5.0.0"
+audioadapter-buffers = "5.2.0"
 rtrb = "0.4.0"
 crossbeam-channel = "0.5.17"
 tracing = "0.1.44"

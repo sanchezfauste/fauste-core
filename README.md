@@ -37,8 +37,9 @@ history. It is not an application: there is nothing here to install.
 - **`fc-decode`:** WAV, AIFF, CAF, FLAC, MP1/2/3, AAC, ALAC, Vorbis, Opus,
   Matroska, WavPack, Monkey's Audio and DSD files into stereo `f32`, with
   seeking to the frame wherever the file allows it. More than two channels are downmixed.
-- **`fc-dsp`:** K-weighting, true peak and integrated loudness (ITU-R
-  BS.1770). The filters are safe on the audio thread.
+- **`fc-dsp`:** gain ramps, sample-rate conversion, K-weighting, true peak
+  and integrated loudness (ITU-R BS.1770). The ramps and filters are safe on
+  the audio thread.
 
 No crate has `unsafe` code. Code enters this repository only when two or more
 Fauste applications use it.
