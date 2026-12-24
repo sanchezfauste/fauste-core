@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 //! Probes for the audio path audit (feedback 2, O26):
-//! `docs/technical/audio-path-audit.md` §4.1. They record what cpal's own
+//! Fauste Player's `docs/technical/audio-path-audit.md` §4.1. They record what cpal's own
 //! `T::from_sample` does. The shared-mode path no longer uses it: since A7,
 //! `render_converted` in `src/cpal_backend.rs` converts with the private
 //! `OutputSample`, whose tests live next to it.

@@ -9,7 +9,7 @@
 
 use std::path::Path;
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 
 const FL: u32 = 0x1;
 const FR: u32 = 0x2;

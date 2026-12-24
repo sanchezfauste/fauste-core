@@ -286,7 +286,10 @@ mod tests {
                 assert!((a - b).abs() < 2e-5 * n as f32, "n={n}: {a} vs {b}");
             }
             // The inverse undoes the forward transform (scaled by n).
-            let x: Vec<Complex32> = flat.chunks_exact(2).map(|c| Complex32::new(c[0], c[1])).collect();
+            let x: Vec<Complex32> = flat
+                .chunks_exact(2)
+                .map(|c| Complex32::new(c[0], c[1]))
+                .collect();
             let mut y = vec![Complex32::new(0.0, 0.0); n];
             fft.fft(&x, &mut y).expect("sizes match");
             let mut z = vec![Complex32::new(0.0, 0.0); n];

@@ -1,5 +1,5 @@
 [package]
-name = "fp-dsp"
+name = "fc-dsp"
 description = "Signal processing shared by the engine and the analysis: K-weighting, true peak, BS.1770 loudness"
 version.workspace = true
 edition.workspace = true

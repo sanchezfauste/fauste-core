@@ -6,7 +6,7 @@
 
 use std::path::{Path, PathBuf};
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 
 fn fixture(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))

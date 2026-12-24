@@ -42,7 +42,7 @@ the source.
   types, byte counts, track numbers and timestamps, nothing read from a
   track element's text or UID.
 
-Tested in `crates/fp-decode/tests/matroska.rs` with PCM files built in the
+Tested in `crates/fc-decode/tests/matroska.rs` with PCM files built in the
 test. Drop this copy once a release upstream fixes the seeking defects
 (still present on its `dev-0.6` branch on 2026-10-15).
 
@@ -52,7 +52,7 @@ test. Drop this copy once a release upstream fixes the seeking defects
 updated to a release that requires a newer `symphonia-format-mkv` (say
 `^0.6.2`), cargo uses the registry crate and only warns that the patch is
 unused. The version is not pinned (that would take a direct dependency
-fp-decode does not use). Watch for that warning when updating symphonia:
+fc-decode does not use). Watch for that warning when updating symphonia:
 `tests/matroska.rs` fails without these changes, so the suite catches a
 dropped patch; then port the changes to the new version or drop the copy.
 

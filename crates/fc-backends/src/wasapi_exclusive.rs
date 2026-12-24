@@ -227,7 +227,7 @@ pub(crate) fn open(
     let (tx, rx) = crossbeam_channel::bounded(1);
     let channels = usize::from(config.channels.max(1));
     let thread = std::thread::Builder::new()
-        .name("fp-wasapi-render".to_owned())
+        .name("fc-wasapi-render".to_owned())
         .spawn(move || match open_on_thread(&endpoint, config) {
             Ok(opened) => {
                 // `open` gave up waiting: it has already fallen back.

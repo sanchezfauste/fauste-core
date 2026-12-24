@@ -1,14 +1,14 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 //! One set of checks every audio backend must pass (Phase 3 exit
 //! criterion). Null and Offline run in CI; every real system runs with
-//! `cargo test -p fp-backends --test it conformance:: -- --ignored` on a machine
+//! `cargo test -p fc-backends --test it conformance:: -- --ignored` on a machine
 //! that has it (the manual on-device check).
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use fp_backends::{
+use fc_backends::{
     AudioBackend, Availability, NullBackend, OfflineBackend, Renderer, StreamConfig,
     StreamErrorKind, StreamErrorSink, system_backends,
 };
@@ -157,7 +157,7 @@ struct DsdSilence;
 #[cfg(target_os = "linux")]
 impl Renderer for DsdSilence {
     fn render(&mut self, out: &mut [f32], _channels: usize) {
-        out.fill(fp_backends::dsd::silence_sample());
+        out.fill(fc_backends::dsd::silence_sample());
     }
 }
 
@@ -173,26 +173,26 @@ fn native_dsd_on_a_real_device() {
             eprintln!("skipping: FAUSTE_NATIVE_DSD_DEVICE is not set");
             return;
         };
-        let backend = fp_backends::CpalBackend::for_host(cpal::HostId::Alsa);
+        let backend = fc_backends::CpalBackend::for_host(cpal::HostId::Alsa);
         let config = StreamConfig {
             // DSD64: 2 822 400 bits per second per channel = 176 400 words.
             sample_rate: 176_400,
             buffer_frames: 1024,
             channels: 2,
             exclusive: true,
-            dsd: Some(fp_backends::dsd::DsdStream::Native),
+            dsd: Some(fc_backends::dsd::DsdStream::Native),
             exact_buffer: false,
             shared_buffer_us: 0,
         };
         let stream = backend
             .open_output(
-                &fp_backends::DeviceId(id),
+                &fc_backends::DeviceId(id),
                 config,
                 Box::new(DsdSilence),
                 Arc::new(Ignore),
             )
             .unwrap();
-        assert_eq!(stream.dsd(), Some(fp_backends::dsd::DsdStream::Native));
+        assert_eq!(stream.dsd(), Some(fc_backends::dsd::DsdStream::Native));
         std::thread::sleep(Duration::from_secs(1));
         drop(stream);
     }

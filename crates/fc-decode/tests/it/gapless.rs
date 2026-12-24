@@ -5,7 +5,7 @@
 
 use std::path::Path;
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 
 #[test]
 fn lossy_files_decode_to_their_declared_length() {

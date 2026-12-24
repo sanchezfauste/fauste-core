@@ -107,7 +107,7 @@ impl AudioBackend for NullBackend {
             f64::from(config.buffer_frames) / f64::from(config.sample_rate),
         );
         let thread = std::thread::Builder::new()
-            .name("fp-null-output".to_owned())
+            .name("fc-null-output".to_owned())
             .spawn(move || {
                 let mut buffer = vec![0.0f32; frames * channels];
                 // An absolute schedule: a late wake-up renders the blocks it

@@ -6,7 +6,7 @@
 
 use std::path::{Path, PathBuf};
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 use wavicle::{EncodeParams, encode_int};
 
 /// Interleaved stereo integer samples: a 1 kHz sine left, a ramp right, both

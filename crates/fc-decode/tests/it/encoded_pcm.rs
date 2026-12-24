@@ -8,7 +8,7 @@
 
 use std::path::Path;
 
-use fp_decode::FileDecoder;
+use fc_decode::FileDecoder;
 
 /// The header words of a DTS core frame of 4096 bytes in one stream form.
 fn dts_head(packed14: bool, little: bool) -> Vec<u16> {

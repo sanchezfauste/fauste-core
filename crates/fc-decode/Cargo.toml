@@ -1,5 +1,5 @@
 [package]
-name = "fp-decode"
+name = "fc-decode"
 description = "Audio file decoding to interleaved stereo f32"
 version.workspace = true
 edition.workspace = true

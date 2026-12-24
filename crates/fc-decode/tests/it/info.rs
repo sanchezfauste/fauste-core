@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use fp_decode::{FileDecoder, duration_from_frames};
+use fc_decode::{FileDecoder, duration_from_frames};
 
 #[test]
 fn the_decoder_reports_channels_and_the_frame_count_when_known() {

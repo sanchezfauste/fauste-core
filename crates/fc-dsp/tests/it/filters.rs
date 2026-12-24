@@ -8,8 +8,8 @@
 //! K-weighting and the true-peak interpolator of ITU-R BS.1770, which the
 //! level meters (meters spec M1) and the analysis use.
 
-use fp_dsp::kweight::{KWeighting, coefficients};
-use fp_dsp::truepeak::TruePeak;
+use fc_dsp::kweight::{KWeighting, coefficients};
+use fc_dsp::truepeak::TruePeak;
 
 #[test]
 fn k_weighting_at_48_khz_matches_the_standard_coefficients() {
@@ -181,7 +181,7 @@ fn silence_brings_the_k_weighting_to_exact_zero() {
 #[allow(clippy::excessive_precision)] // the published values, exact in f32
 fn the_true_peak_filter_is_the_one_bs_1770_publishes() {
     // ITU-R BS.1770-5, Annex 2: order 48, 4 phases of 12 coefficients.
-    let phases = fp_dsp::truepeak::PHASES;
+    let phases = fc_dsp::truepeak::PHASES;
     assert_eq!(phases[0][0], 0.001_708_984_375);
     assert_eq!(phases[0][5], 0.137_329_101_562_5);
     assert_eq!(phases[0][6], 0.972_167_968_75);

@@ -1,6 +1,10 @@
 //! Audio output backends behind one trait (spec §5). The engine only talks to
 //! `AudioBackend`; each backend turns the engine's `Renderer` into a device
 //! stream. Phase 1 ships `Null`, `Offline` (tests) and a cpal-based backend.
+//!
+//! Comments that cite a spec, a plan or a feedback round without a path mean
+//! those of Fauste Player, where this crate was born:
+//! <https://github.com/sanchezfauste/fauste-player/tree/master/docs/superpowers>.
 
 #![deny(clippy::indexing_slicing)]
 

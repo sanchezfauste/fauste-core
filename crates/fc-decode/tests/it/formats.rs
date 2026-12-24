@@ -6,7 +6,7 @@
 )]
 //! Formats beyond symphonia (audio formats spec F1–F3).
 
-use fp_decode::{Kind, probe};
+use fc_decode::{Kind, probe};
 
 #[test]
 fn each_format_is_recognised_by_its_magic_bytes() {
@@ -44,7 +44,7 @@ fn a_float_wav_with_nan_and_infinity_decodes_to_silence_there() {
         w.write_sample(v).unwrap();
     }
     w.finalize().unwrap();
-    let mut d = fp_decode::FileDecoder::open(&path).unwrap();
+    let mut d = fc_decode::FileDecoder::open(&path).unwrap();
     let mut out = Vec::new();
     while d.next_block(&mut out).unwrap() {}
     assert!(out.len() >= 4_800);
@@ -70,13 +70,13 @@ fn a_wav_restarted_from_the_start_replays_exactly() {
         w.write_sample(((i * 7) % 30_000) as i16).unwrap();
     }
     w.finalize().unwrap();
-    let decode = |d: &mut fp_decode::FileDecoder| {
+    let decode = |d: &mut fc_decode::FileDecoder| {
         let mut out = Vec::new();
         while d.next_block(&mut out).unwrap() {}
         out
     };
-    let first = decode(&mut fp_decode::FileDecoder::open(&path).unwrap());
-    let mut d = fp_decode::FileDecoder::open(&path).unwrap();
+    let first = decode(&mut fc_decode::FileDecoder::open(&path).unwrap());
+    let mut d = fc_decode::FileDecoder::open(&path).unwrap();
     let mut out = Vec::new();
     while out.len() < 44_100 && d.next_block(&mut out).unwrap() {}
     d.seek(0.0).unwrap();
