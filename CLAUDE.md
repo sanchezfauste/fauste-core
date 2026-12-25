@@ -45,6 +45,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace                          # no audio device needed
 cargo test -p <crate> --test it <file>::<name>  # focused run
 cargo deny check                                # after dependency changes
+scripts/prune_target.py                         # free disk: old builds (`pre-push` runs it over 10 GB)
 python3 -m unittest discover -s scripts/tests   # script tests
 scripts/check_names.py range origin/master..HEAD  # rule 2, on every commit of the branch
 scripts/check-commits.sh origin/master          # commit subjects vs Conventional Commits
