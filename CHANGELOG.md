@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.1](https://github.com/sanchezfauste/fauste-core/compare/v0.3.0...v0.3.1) (2026-12-25)
+
+
+### Documentation
+
+* add Fauste Audio Inspector to the family ([fdc6ffe](https://github.com/sanchezfauste/fauste-core/commit/fdc6ffe9ac910d4d0fa736023681559954e68c57))
+* add Fauste Audio Inspector to the family ([a0464f1](https://github.com/sanchezfauste/fauste-core/commit/a0464f1b0ed5bc69c05e99efe3e9c0c7df659ced))
+* say how an application uses these libraries ([731dd91](https://github.com/sanchezfauste/fauste-core/commit/731dd91ea02ce8cb25819f7a048cfe0b30d6d7a7))
+* say how an application uses these libraries ([4eefedc](https://github.com/sanchezfauste/fauste-core/commit/4eefedc23f4f5ac73f73390214c2e7ac8edbad8c))
+
+
+### Build System
+
+* delete old builds from target by themselves ([e6ca88e](https://github.com/sanchezfauste/fauste-core/commit/e6ca88e2320e4ea31ff11274cc6862c2dce3ca40))
+* delete old builds from target by themselves ([b944735](https://github.com/sanchezfauste/fauste-core/commit/b944735602b9a2c91f8173a7eaea45f56cb946ee))
+* **deps:** Bump tracing ([78be944](https://github.com/sanchezfauste/fauste-core/commit/78be944476eb4bf66891b706b3487f9da7a39fc1))
+* **deps:** Bump tracing from 0.1.44 to 0.1.45 in the cargo-patch group across 1 directory ([20f5968](https://github.com/sanchezfauste/fauste-core/commit/20f59684b56ec68b3185e9f3fecb6570c9359426))
+
 ## [0.3.0](https://github.com/sanchezfauste/fauste-core/compare/v0.2.0...v0.3.0) (2026-12-25)
 
 
