@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/sanchezfauste/fauste-core/compare/v0.2.0...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* **decode:** let an application choose the channels it plays ([59ea583](https://github.com/sanchezfauste/fauste-core/commit/59ea5831e1a34dc53deed620cef5d48ca51f9ffe))
+* **decode:** let an application choose the channels it plays ([c294639](https://github.com/sanchezfauste/fauste-core/commit/c294639df3d37830cfb55305ba8c15e8554d53fe))
+* **decode:** say how many channels of a file can be heard ([6cbb54f](https://github.com/sanchezfauste/fauste-core/commit/6cbb54fa65b92b35bc498640c76f7b560b3bfb87))
+
+
+### Documentation
+
+* admit what other applications could reuse ([9ee0d9d](https://github.com/sanchezfauste/fauste-core/commit/9ee0d9d8d248e98ebf1e94067e896cb5a5de62d8))
+
 ## [0.2.0](https://github.com/sanchezfauste/fauste-core/compare/v0.1.0...v0.2.0) (2026-12-24)
 
 
