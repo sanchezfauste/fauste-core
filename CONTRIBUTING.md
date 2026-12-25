@@ -6,8 +6,8 @@ has the full rules, which apply to people and agents alike.
 ## Workflow
 
 1. **Discuss first** for anything beyond a small fix: open an issue with the
-   *Feature request* template. Code enters this repository only when two or
-   more Fauste applications use it.
+   *Feature request* template. Code enters this repository when two or
+   more Fauste applications use it, or when one uses it and others could reuse it.
 2. **Branch** from `master`: `feat/<topic>`, `fix/<topic>`, `docs/<topic>`.
 3. **Test first.** Write the failing test, watch it fail for the right
    reason, then make it pass.
