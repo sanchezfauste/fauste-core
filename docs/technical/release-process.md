@@ -17,6 +17,9 @@ published to a package registry.
 
 ## Versions
 
+The version in the README follows the release too: release-please writes it
+between its two marks.
+
 SemVer. Before 1.0 a breaking change of the public API bumps the minor
 version, and a feature too; a fix bumps the patch version. A breaking change
 is marked with `!` in the commit.

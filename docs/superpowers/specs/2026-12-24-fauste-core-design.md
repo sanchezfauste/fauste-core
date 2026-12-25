@@ -104,10 +104,10 @@ Checked in the source of Fauste Player 0.16.0: none of the three crates depends 
 
 1. **Create Fauste Core** with §4, the family's CI, hooks and documents. Release `v0.1.0`.
 2. **Fauste Live** uses that tag from its first commit with code.
-3. **Fauste Player** changes the origin of the three crates in one pull request with no change of behaviour. It must pass its whole suite, its Android build and every package build (the Flatpak sources generator must accept a git dependency). **It needs the maintainer's separate approval.** Until then, the three crates are changed only in Fauste Core or, for an urgent fix, in both.
+3. **Fauste Player** changes the origin of the three crates in one pull request with no change of behaviour. It must pass its whole suite, its Android build and every package build (the Flatpak sources generator must accept a git dependency). **It needs the maintainer's separate approval.** Done on 2026-12-25 with v0.3.0, ramps and resampler included.
 4. **Later, by the admission rule:** the resampler and ramps; the process link of Fauste Live if Fauste Player adopts it; Fauste Keys if it wants the backends. Fauste Audio Inspector plans to need `fc-dsp` in its Phase 3 and may share the theme and translations code; it has a decoder of its own, for good reasons, and does not use `fc-decode`.
 
-If step 3 is not approved, Fauste Player stays as it is and nothing breaks, but the code is duplicated and the reason for this repository is weaker.
+[Using Fauste Core](../../technical/using.md) is the guide for the next application.
 
 ## 7. Approaches considered
 
