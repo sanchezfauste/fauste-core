@@ -12,6 +12,10 @@ For whoever starts a Fauste application, or brings one of its parts here.
 | To give a thread that decodes or analyses its priority | `fc-decode`, `priority` | [Decoding](decoding.md) |
 | Fades, sample-rate conversion, loudness, true peak | `fc-dsp` | [Signal processing](dsp.md) |
 
+`fc-decode` is for playing: it gives stereo `f32`, skips a damaged packet and
+goes on. An application that must see every channel, the original samples or
+the damage needs a decoder of its own, as Fauste Audio Inspector has.
+
 What is not here belongs to each application: the mixer, the cues or the
 playlists, the sessions and the screens.
 
