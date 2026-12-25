@@ -60,14 +60,14 @@ The crates are used from this repository, by release tag:
 <!-- x-release-please-start-version -->
 ```toml
 [dependencies]
-fc-backends = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
-fc-decode = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
-fc-dsp = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
+fc-backends = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
+fc-decode = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
+fc-dsp = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
 
 # Matroska files seek to the right place only with this patched copy. Cargo
 # does not take patches from a dependency, so the application repeats it.
 [patch.crates-io]
-symphonia-format-mkv = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
+symphonia-format-mkv = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
 ```
 <!-- x-release-please-end -->
 
