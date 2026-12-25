@@ -19,7 +19,7 @@ fi
 
 work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
-mkdir "${work}/src"
+mkdir -p "${work}/src/bin"
 cp "${root}/rust-toolchain.toml" "${work}/"
 
 cat > "${work}/src/main.rs" <<'RS'
@@ -36,10 +36,17 @@ fn main() {
 }
 RS
 
+# The example that docs/technical/using.md shows.
+{ echo '#![deny(warnings)]'
+  awk '/^```rust$/ {on=1; next} /^```$/ {on=0} on' "${root}/docs/technical/using.md"
+} > "${work}/src/bin/example.rs"
+grep -q 'fn main' "${work}/src/bin/example.rs" || { echo "using.md has no example" >&2; exit 1; }
+
 manifest() {
   cat <<TOML
 [package]
 name = "consumer"
+default-run = "consumer"
 version = "0.0.0"
 edition = "2024"
 
@@ -79,4 +86,7 @@ echo "== with the patch line"
 cargo run --quiet --manifest-path "${work}/Cargo.toml"
 expect opus-decoder git
 expect symphonia-format-mkv git
+
+echo "== the example of using.md"
+cargo build --quiet --manifest-path "${work}/Cargo.toml" --bin example
 echo "consumer: ok"

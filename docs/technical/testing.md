@@ -22,7 +22,18 @@ scripts/check-release-bump.sh                   # a release keeps Cargo.lock con
 - **Speed.** Ignored tests measure decoding speed; run them with `--release`.
 - **Applications.** `scripts/check-consumer.sh` builds and runs a small
   application that takes the crates from this repository by git, and checks
-  that it gets the patched libraries.
+  that it gets the patched libraries. It also builds the example of
+  [Using Fauste Core](using.md).
 
 CI runs the tests on Linux, Windows and macOS, and clippy for Android
 (`arm64-v8a`), whose code the desktop systems never compile.
+
+## Disk space
+
+Cargo never deletes what it built before, and `target/` grows by gigabytes a
+day. `scripts/prune_target.py` deletes the executables and incremental caches
+that no build has written for an hour, and all that belongs to crates that no
+build has used for two days. It touches nothing else, and what is missing is
+built again when it is needed. `--minutes` and `--days` change the times.
+
+With the git hooks on, `pre-push` runs it when `target/` is over 10 GB.

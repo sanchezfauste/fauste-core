@@ -57,17 +57,19 @@ Fauste applications use it, or when one uses it and others could reuse it.
 
 The crates are used from this repository, by release tag:
 
+<!-- x-release-please-start-version -->
 ```toml
 [dependencies]
-fc-backends = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.1.0" }
-fc-decode = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.1.0" }
-fc-dsp = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.1.0" }
+fc-backends = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
+fc-decode = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
+fc-dsp = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
 
 # Matroska files seek to the right place only with this patched copy. Cargo
 # does not take patches from a dependency, so the application repeats it.
 [patch.crates-io]
-symphonia-format-mkv = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.1.0" }
+symphonia-format-mkv = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.0" }
 ```
+<!-- x-release-please-end -->
 
 If the application checks its sources with `cargo deny`, allow this one:
 
@@ -85,8 +87,8 @@ To work on both at once, point the application to a local copy in its
 fc-decode = { path = "../fauste-core/crates/fc-decode" }
 ```
 
-The [release process](docs/technical/release-process.md#how-an-application-updates)
-says how to update.
+[Using Fauste Core from an application](docs/technical/using.md) has the whole
+set-up, an example, and what to do to update or to bring code here.
 
 ## Develop
 
@@ -147,7 +149,8 @@ agents" in `CLAUDE.md`.
 
 - [**Fauste Player**](https://github.com/sanchezfauste/fauste-player): radio playout for the desktop.
 - [**Fauste Keys**](https://github.com/sanchezfauste/fauste-keys): an arranger keyboard for the desktop.
-- [**Fauste Live**](https://github.com/sanchezfauste/fauste-live): sound cues for theatre, dance and events (in design).
+- [**Fauste Live**](https://github.com/sanchezfauste/fauste-live): sound cues for theatre, dance and events (no release yet).
+- [**Fauste Audio Inspector**](https://github.com/sanchezfauste/fauste-audio-inspector): what an audio file really holds, explained (no release yet).
 - **Fauste Core**: the audio libraries they share.
 
 ## Contributing

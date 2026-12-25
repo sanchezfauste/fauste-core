@@ -19,14 +19,16 @@ cp "${root}/release-please-config.json" "${work}/"
 cat > "${work}/bump.js" <<'JS'
 const fs = require('fs');
 const { GenericToml } = require('release-please/build/src/updaters/generic-toml');
+const { Generic } = require('release-please/build/src/updaters/generic');
 const { Version } = require('release-please/build/src/version');
 const version = Version.parse(process.argv[2]);
 const config = JSON.parse(fs.readFileSync('release-please-config.json', 'utf8'));
 for (const file of config.packages['.']['extra-files']) {
   const before = fs.readFileSync(file.path, 'utf8');
-  const after = new GenericToml(file.jsonpath, version).updateContent(before);
+  const updater = file.type === 'generic' ? new Generic({ version }) : new GenericToml(file.jsonpath, version);
+  const after = updater.updateContent(before);
   if (after === before) {
-    console.error(`not updated: ${file.path} ${file.jsonpath}`);
+    console.error(`not updated: ${file.path} ${file.jsonpath ?? ''}`);
     process.exit(1);
   }
   fs.writeFileSync(file.path, after);
