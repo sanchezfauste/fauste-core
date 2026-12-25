@@ -22,7 +22,8 @@ scripts/check-release-bump.sh                   # a release keeps Cargo.lock con
 - **Speed.** Ignored tests measure decoding speed; run them with `--release`.
 - **Applications.** `scripts/check-consumer.sh` builds and runs a small
   application that takes the crates from this repository by git, and checks
-  that it gets the patched libraries.
+  that it gets the patched libraries. It also builds the example of
+  [Using Fauste Core](using.md).
 
 CI runs the tests on Linux, Windows and macOS, and clippy for Android
 (`arm64-v8a`), whose code the desktop systems never compile.

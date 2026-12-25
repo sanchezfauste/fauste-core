@@ -5,6 +5,7 @@ For developers and maintainers. The binding design is the spec,
 
 | Document | Content |
 |---|---|
+| [Using Fauste Core](using.md) | For applications: what to take, the set-up, an example, how to bring code here |
 | [Backends](backends.md) | `fc-backends`: the backend trait, the implemented backends, exclusive access, DSD output |
 | [Decoding](decoding.md) | `fc-decode`: formats, downmix, seeking, DSD to PCM |
 | [Shared signal processing](dsp.md) | `fc-dsp`: ramps, resampling, K-weighting, true peak, integrated loudness |
