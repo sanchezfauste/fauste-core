@@ -28,7 +28,8 @@ once when the file is opened (symphonia: when the channels change).
 
 An application may choose other channels with `FileDecoder::choose_channels`:
 those of a file whose channels are not the speakers of a layout, such as the
-parts of a recording. They play at full level, with no scaling.
+parts of a recording. They play at full level, with no scaling. Only the
+first `MAX_CHANNELS` of a file can be heard.
 
 | Position | To left | To right |
 |---|---|---|

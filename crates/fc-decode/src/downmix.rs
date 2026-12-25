@@ -14,7 +14,7 @@ use symphonia::core::audio::{ChannelLabel, Channels, Position};
 use crate::MINUS_3DB;
 
 /// Most channels with a position of their own; the rest are dropped.
-const MAX: usize = 32;
+pub const MAX: usize = 32;
 
 /// Per-channel weights `(left, right)` to the stereo pair.
 #[derive(Debug, Clone, Copy)]
@@ -215,6 +215,14 @@ mod tests {
 
     use super::Downmix;
     use crate::MINUS_3DB;
+
+    #[test]
+    fn the_last_channel_that_can_be_heard_is_the_one_that_is_said() {
+        let last = crate::MAX_CHANNELS - 1;
+        let mix = Downmix::of_channels(&[last], &[last + 1]);
+        assert_eq!(only(&mix, last + 9, last), (1.0, 0.0));
+        assert_eq!(only(&mix, last + 9, last + 1), (0.0, 0.0));
+    }
 
     /// The stereo of one channel at full scale.
     fn only(mix: &Downmix, channels: usize, at: usize) -> (f32, f32) {

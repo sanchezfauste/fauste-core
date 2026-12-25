@@ -23,6 +23,8 @@ mod wavpack;
 
 use ape::ApeFileDecoder;
 use downmix::Downmix;
+/// The channels of a file that can be heard. Those after them are ignored.
+pub use downmix::MAX as MAX_CHANNELS;
 use dsd::DsdDecoder;
 pub use dsd::DsdRawReader;
 use symph::SymphoniaDecoder;
@@ -281,7 +283,8 @@ impl FileDecoder {
 
     /// Plays only these channels of the file, each at full level, in place of
     /// the downmix of its layout: their places, from 0, that go to each side.
-    /// One that the file does not have adds nothing. They are in the order of
+    /// One that the file does not have, or from [`MAX_CHANNELS`] on, adds
+    /// nothing. They are in the order of
     /// the frames that the decoder gives, which for DSD with more than two
     /// channels is L, R, C, LFE, Ls, Rs.
     pub fn choose_channels(&mut self, left: &[usize], right: &[usize]) {
