@@ -179,3 +179,23 @@ fn an_extensible_file_with_no_mask_is_mixed_down_by_its_channel_count() {
     let (l, r) = raw(Some(0), 4, 3);
     assert!(r > 0.1 && l < 1e-6, "Rs of quad: {l} {r}");
 }
+
+#[test]
+fn an_application_chooses_the_channels_of_each_side() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("eight.wav");
+    // Only the sixth of eight channels sounds.
+    write_raw(&path, None, 8, 5, 4800);
+    let hear = |left: &[usize], right: &[usize]| {
+        let mut d = FileDecoder::open(&path).unwrap();
+        d.choose_channels(left, right);
+        let mut out = Vec::new();
+        while d.next_block(&mut out).unwrap() {}
+        assert_eq!(out.len(), 9600);
+        (out[4800], out[4801])
+    };
+    assert_eq!(hear(&[5], &[4]), (0.5, 0.0));
+    assert_eq!(hear(&[0, 1], &[2, 5]), (0.0, 0.5));
+    // One that is not there adds nothing.
+    assert_eq!(hear(&[8, 99], &[5]), (0.0, 0.5));
+}

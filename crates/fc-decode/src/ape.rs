@@ -65,6 +65,10 @@ impl ApeFileDecoder {
         (!info.is_floating_point).then_some(u32::from(info.bits_per_sample))
     }
 
+    pub(crate) fn set_mix(&mut self, mix: Downmix) {
+        self.mix = mix;
+    }
+
     pub(crate) fn channels(&self) -> usize {
         self.channels
     }

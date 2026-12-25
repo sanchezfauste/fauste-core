@@ -14,7 +14,7 @@ use symphonia::core::audio::{ChannelLabel, Channels, Position};
 use crate::MINUS_3DB;
 
 /// Most channels with a position of their own; the rest are dropped.
-const MAX: usize = 32;
+pub const MAX: usize = 32;
 
 /// Per-channel weights `(left, right)` to the stereo pair.
 #[derive(Debug, Clone, Copy)]
@@ -176,6 +176,26 @@ impl Downmix {
         }
     }
 
+    /// Only the channels that an application chooses, each at full level: the
+    /// places in the frame, from 0, that go to each side.
+    pub(crate) fn of_channels(left: &[usize], right: &[usize]) -> Self {
+        let mut mix = Downmix {
+            gains: [(0.0, 0.0); MAX],
+            len: MAX,
+        };
+        for at in left {
+            if let Some((l, _)) = mix.gains.get_mut(*at) {
+                *l = 1.0;
+            }
+        }
+        for at in right {
+            if let Some((_, r)) = mix.gains.get_mut(*at) {
+                *r = 1.0;
+            }
+        }
+        mix
+    }
+
     /// One frame to stereo. Channels beyond the mix are ignored.
     pub(crate) fn apply(&self, frame: &[f32]) -> (f32, f32) {
         let (mut l, mut r) = (0.0, 0.0);
@@ -195,6 +215,14 @@ mod tests {
 
     use super::Downmix;
     use crate::MINUS_3DB;
+
+    #[test]
+    fn the_last_channel_that_can_be_heard_is_the_one_that_is_said() {
+        let last = crate::MAX_CHANNELS - 1;
+        let mix = Downmix::of_channels(&[last], &[last + 1]);
+        assert_eq!(only(&mix, last + 9, last), (1.0, 0.0));
+        assert_eq!(only(&mix, last + 9, last + 1), (0.0, 0.0));
+    }
 
     /// The stereo of one channel at full scale.
     fn only(mix: &Downmix, channels: usize, at: usize) -> (f32, f32) {

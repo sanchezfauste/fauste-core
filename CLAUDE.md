@@ -17,8 +17,9 @@ libraries that the Fauste applications share. The binding design is
    needed to build or contribute; and legal notices, always complete. Other
    applications and hardware brands or models are never allowed. If the
    maintainer mentions one in a conversation, it does not reach a file.
-3. **Admission.** Code enters only when two or more applications really use
-   it (spec §2). No application behaviour and no application types.
+3. **Admission.** Code enters when two or more applications use it, or when
+   one uses it and others could reuse it as it is (spec §2). No application
+   behaviour and no application types.
 4. **Conventions over invention.** Use established names: audio, the Rust
    API guidelines, Conventional Commits, SemVer.
 5. **No hardcoded product limits.** What an application may want to change is

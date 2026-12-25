@@ -8,7 +8,8 @@ repeats the essentials for agents that do not follow links.
   maintainer in their language.
 - Never name a third-party product, except dependencies, standards, systems,
   the tools needed to build, and legal notices.
-- Code enters only when two or more applications use it.
+- Code enters when two or more applications use it, or when one uses it and
+  others could reuse it.
 - No `unsafe`. No `unwrap`, `expect` or `panic` outside tests.
 - Code on the device callback never allocates, frees, locks, logs or panics.
 - Test first (TDD). Before committing, run `cargo fmt --all`,

@@ -41,8 +41,8 @@ history. It is not an application: there is nothing here to install.
   and integrated loudness (ITU-R BS.1770). The ramps and filters are safe on
   the audio thread.
 
-No crate has `unsafe` code. Code enters this repository only when two or more
-Fauste applications use it.
+No crate has `unsafe` code. Code enters this repository when two or more
+Fauste applications use it, or when one uses it and others could reuse it.
 
 ## Platform support
 

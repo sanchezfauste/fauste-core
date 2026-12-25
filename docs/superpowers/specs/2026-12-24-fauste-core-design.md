@@ -30,7 +30,12 @@ Without it, each application would copy the audio code of Fauste Player and ever
 
 ## 2. The admission rule
 
-Code enters Fauste Core only when **two or more applications really use it**. "It may be useful" is not a reason. A pull request that adds a module names the applications that use it, and the second one adopts it in its next plan.
+Code enters Fauste Core in one of two cases:
+
+- **Two or more applications use it.** The pull request names them, and the second one adopts it in its next plan.
+- **One application uses it and others could reuse it as it is.** It does something general with audio, such as choosing the channels of a file, and not something of that application. The pull request names who uses it and who could, and what for.
+
+Code that no application uses does not enter: nobody would try it.
 
 Code that needs one application's domain types does not enter until those types are replaced by plain parameters.
 

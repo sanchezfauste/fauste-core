@@ -45,6 +45,8 @@ pub(crate) struct SymphoniaDecoder {
     /// The downmix for the channels the decoder last reported, rebuilt only
     /// when they change.
     mix: Option<(Channels, usize, Downmix)>,
+    /// The mix that an application chose, in place of the one of the layout.
+    chosen: Option<Downmix>,
     /// The track's time base, to place each decoded packet in time.
     time_base: Option<TimeBase>,
     /// After a seek, the time (seconds) the output must start at: frames of
@@ -156,6 +158,7 @@ impl SymphoniaDecoder {
             length_stored,
             scratch: Vec::new(),
             mix: None,
+            chosen: None,
             time_base,
             target_secs: None,
             preroll_secs,
@@ -175,6 +178,10 @@ impl SymphoniaDecoder {
     /// Bits per sample of integer PCM (lossless codecs); `None` for lossy.
     pub(crate) fn bits_per_sample(&self) -> Option<u32> {
         self.bits_per_sample
+    }
+
+    pub(crate) fn set_mix(&mut self, mix: Downmix) {
+        self.chosen = Some(mix);
     }
 
     /// Channels in the file (0 if the container does not say).
@@ -374,10 +381,11 @@ impl SymphoniaDecoder {
                     Downmix::for_channels(spec_channels, channels),
                 ));
             }
+            let of_layout = self.mix.as_ref().map(|(_, _, mix)| *mix);
             let mix = self
-                .mix
-                .as_ref()
-                .map_or_else(|| Downmix::for_count(channels), |(_, _, m)| *m);
+                .chosen
+                .or(of_layout)
+                .unwrap_or_else(|| Downmix::for_count(channels));
             for frame in self.scratch.chunks_exact(channels).skip(skip) {
                 let (l, r) = mix.apply(frame);
                 out.push(l);

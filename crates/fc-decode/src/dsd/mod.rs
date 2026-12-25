@@ -265,6 +265,10 @@ impl DsdDecoder {
         self.layout.rate / DECIMATION as u32
     }
 
+    pub(crate) fn set_mix(&mut self, mix: Downmix) {
+        self.mix = mix;
+    }
+
     pub(crate) fn channels(&self) -> usize {
         self.layout.channels
     }
