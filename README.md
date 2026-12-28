@@ -37,6 +37,8 @@ history. It is not an application: there is nothing here to install.
 - **`fc-decode`:** WAV, AIFF, CAF, FLAC, MP1/2/3, AAC, ALAC, Vorbis, Opus,
   Matroska, WavPack, Monkey's Audio and DSD files into stereo `f32`, with
   seeking to the frame wherever the file allows it. More than two channels are downmixed.
+- **`fc-analysis`:** what a file is like, from one reading: its waveform to
+  draw, where it sounds, its loudness. And a cache of it on disk.
 - **`fc-dsp`:** gain ramps, sample-rate conversion, K-weighting, true peak
   and integrated loudness (ITU-R BS.1770). The ramps and filters are safe on
   the audio thread.
@@ -60,6 +62,7 @@ The crates are used from this repository, by release tag:
 <!-- x-release-please-start-version -->
 ```toml
 [dependencies]
+fc-analysis = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
 fc-backends = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
 fc-decode = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }
 fc-dsp = { git = "https://github.com/sanchezfauste/fauste-core", tag = "v0.3.1" }

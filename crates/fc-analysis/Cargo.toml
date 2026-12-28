@@ -1,0 +1,21 @@
+[package]
+name = "fc-analysis"
+description = "What an audio file is like: its shape to draw, where it sounds, its loudness, and a cache of it on disk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+fc-decode.workspace = true
+fc-dsp.workspace = true
+postcard.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+hound.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

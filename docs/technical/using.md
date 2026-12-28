@@ -10,6 +10,7 @@ For whoever starts a Fauste application, or brings one of its parts here.
 | To test an audio engine with no sound card, sample by sample | `fc-backends`, `OfflineBackend` | [Backends](backends.md) |
 | To read an audio file, seek in it, choose its channels | `fc-decode` | [Decoding](decoding.md) |
 | To give a thread that decodes or analyses its priority | `fc-decode`, `priority` | [Decoding](decoding.md) |
+| To draw the waveform of a file, find where it sounds, measure its loudness, and keep that on disk | `fc-analysis` | [Analysis](analysis.md) |
 | Fades, sample-rate conversion, loudness, true peak | `fc-dsp` | [Signal processing](dsp.md) |
 
 `fc-decode` is for playing: it gives stereo `f32`, skips a damaged packet and
@@ -19,7 +20,8 @@ the damage needs a decoder of its own, as Fauste Audio Inspector has.
 What is not here belongs to each application: the mixer, the cues or the
 playlists, the sessions and the screens.
 
-Who uses it today: Fauste Player and Fauste Live, all three crates.
+Who uses it today: Fauste Player and Fauste Live, all but `fc-analysis`, which
+is for Fauste Live and comes from what Fauste Player does.
 
 ## Set it up
 
@@ -133,7 +135,7 @@ Fauste Player (`crates/fp-engine`) and Fauste Live (`crates/fl-engine`) do.
 
 - **A renderer never allocates, frees, locks, logs, does I/O or panics.**
   `Ramp`, `KWeighting` and `TruePeak` are safe there; the decoders,
-  `StreamResampler` and `LoudnessMeter` are not.
+  `StreamResampler`, `LoudnessMeter` and `fc-analysis` are not.
 - **`OutputStream::config` is what is in use**, not what was asked for.
 - **A lost device is reported to the `StreamErrorSink`**, on the audio thread
   or on one of the system. Dropping the stream and opening another one is up
