@@ -80,6 +80,12 @@ Checked in the source of Fauste Player 0.16.0: none of the three crates depends 
 
 **What stays out for now:** the resampler and the ramps in `fp-engine`. They are good candidates: they move in when Fauste Live's engine uses them, in the same plan. The bus mixer, the conductor, the analysis and the interface stay in Fauste Player.
 
+**`fc-analysis`** (2026-12-29) is not an extraction: it is what Fauste Player's analysis does that has nothing of a player, written again with plain parameters for Fauste Live, which uses it. Fauste Player could take it for its waveforms, its trimming and its cache; its segue and outro points stay there, because they are rules of a player. It adds no behaviour to the other crates.
+
+- **C11** One reading of the file gives everything. It can be stopped between blocks.
+- **C12** What a listener hears in any channel is never taken for silence: the threshold is applied to each channel, not to their sum.
+- **C13** The cache may be deleted at any moment and nothing but time is lost. An entry that is damaged, of another version or of a file that changed is never used. Writing is atomic, and sweeping touches only its own files.
+
 ### Rules of the extraction
 
 - **C1** The behaviour and the public API do not change. Only crate names, the names of threads (`fp-…` to `fc-…`) and references to specs change.

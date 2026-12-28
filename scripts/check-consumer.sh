@@ -32,6 +32,8 @@ fn main() {
     assert_eq!(devices.len(), 1);
     assert_eq!(fc_dsp::loudness::gating_block_frames(48_000), 19_200);
     assert!(fc_decode::FileDecoder::open(std::path::Path::new("missing.wav")).is_err());
+    let shape = fc_analysis::EnvelopeBuilder::new(48_000, 5).finish();
+    assert_eq!(shape.audible(-60.0, 0.0), None);
     println!("the application runs");
 }
 RS
@@ -51,6 +53,7 @@ version = "0.0.0"
 edition = "2024"
 
 [dependencies]
+fc-analysis = { ${source} }
 fc-backends = { ${source} }
 fc-decode = { ${source} }
 fc-dsp = { ${source} }
