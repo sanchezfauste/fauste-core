@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/sanchezfauste/fauste-core/compare/v0.3.1...v0.4.0) (2026-12-28)
+
+
+### Features
+
+* **analysis:** waveform, audible part and loudness of a file, with a cache ([84b7f2a](https://github.com/sanchezfauste/fauste-core/commit/84b7f2a9502f548ffa9688f39d5c6691b0b1d630))
+* **analysis:** waveform, audible part and loudness of a file, with a cache ([192f4e3](https://github.com/sanchezfauste/fauste-core/commit/192f4e32d86e4cbe999a4d886bbffafba23ebcd9))
+
 ## [0.3.1](https://github.com/sanchezfauste/fauste-core/compare/v0.3.0...v0.3.1) (2026-12-25)
 
 
